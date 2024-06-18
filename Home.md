@@ -7,4 +7,14 @@ Requirements:
 4. Tensorflow  2.11.0 (FOR XLA)
 
 Procedure:
-    Given you have the requirements installed without any dependency conflicts, you can proceed to compress any text file you have by using the compress.py code. Change the path variable to the required file's path. 
+   1. Install the requirements ensuring that there are no dependency conflicts
+   2. Compress any text file you have by using the compress.py code
+   3. Change the path variable to the required file's path
+   4. For PDFs utilise the read_PDF function to first extract the text from PDF to a text file and then proceed to compress the text file as 
+      illustrated in the code 
+
+Information about Hyperparameters:
+
+1. input_length: Refers to the number of ASCII characters from the input text that we would like to compress
+2. context_size: Refers to the number of characters that is used as a context for the transformer block to predict the next next token
+
