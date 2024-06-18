@@ -17,7 +17,7 @@ Welcome to the Neural-Networks-Aided-Lossless-Text-Compression wiki!
 **Information about Hyperparameters:**
 
 1. _input_length:_ Refers to the number of ASCII characters from the input text that we would like to compress
-2._ context_size:_ Refers to the number of characters that is used as a context for the transformer block to predict the next next token
+2. _ context_size:_ Refers to the number of characters that is used as a context for the transformer block to predict the next next token
 
 **Domain Specific Compression:**
 
