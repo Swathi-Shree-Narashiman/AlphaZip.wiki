@@ -27,5 +27,5 @@ extensive_test('<file_to_be_compressed_path>.txt', '<current_directory_path>/fin
 
 Knowldge Distillation: To knowledge distil  gpt2 you can use the fine_tuning.py code and insert a input file as 'input.txt' . You can test the compression performance from any checkpoint by using the compress.py code. Modify the code as follows.
 
-extensive_test('<file_to_be_compressed_path>.txt','<current_directory_path>/Knowledgdistillation_weights/checkpoint-<number>')
+extensive_test('<file_to_be_compressed_path>.txt', '<current_directory_path>/Knowledgdistillation_weights/checkpoint-<number>')
 
