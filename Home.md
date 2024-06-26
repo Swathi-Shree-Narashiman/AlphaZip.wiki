@@ -1,4 +1,4 @@
-Welcome to the Neural-Networks-Aided-Lossless-Text-Compression wiki!
+Welcome to the Neural-Networks-Enhanced-Lossless-Text-Compression wiki!
 
 **Requirements:**
 1. NVIDIA GeForce RTX 4080
