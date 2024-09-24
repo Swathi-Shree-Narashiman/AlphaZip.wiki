@@ -1,31 +1,103 @@
-Welcome to the Neural-Networks-Enhanced-Lossless-Text-Compression wiki!
+# AlphaZip
 
-**Requirements:**
-1. NVIDIA GeForce RTX 4080
-2. Python 3.10.12
-3. Pytorch  2.2.2
-4. Tensorflow  2.11.0 (FOR XLA)
+Welcome to the **AlphaZip - Neural Networks Enhanced Lossless Text Compression** project! This project explores leveraging the power of Large Language Models (LLMs) for compressing text in a lossless manner using rank-based prediction followed by compression techniques.
 
-**Procedure:**
-   1. Install the requirements ensuring that there are no dependency conflicts
-   2. Compress any text file you have by using the compress.py code
-   3. Change the path variable to the required file's path
-   4. For PDFs utilise the read_PDF function to first extract the text from PDF to a text file and then proceed to compress the text file as 
-      illustrated in the code 
-   5. For using the adaptive huffman method, you can copy paste the function or import the function as a user defined library
+Find the pre-print here: https://arxiv.org/abs/2409.15046
 
-**Information about Hyperparameters:**
+## Overview
 
-1. _input_length:_ Refers to the number of ASCII characters from the input text that we would like to compress
-2. _context_size:_ Refers to the number of characters that is used as a context for the transformer block to predict the next next token
+Our approach utilizes advanced neural network models to achieve efficient and effective text compression. For  real-time text file compression on your personal computer refer to the instructions below.
 
-**Domain Specific Compression:**
+## Requirements
 
-**_Fine-tuning_: **To fine tune the model you can use the fine_tuning.py code and insert a input file as 'input.txt' . You can test the compression performance from any checkpoint by using the compress.py code. Modify the code as follows.
+To get started, ensure you have the following:
 
-_extensive_test('<file_to_be_compressed_path>.txt', '<current_directory_path>/fine_tuning_weights/checkpoint-XXXX')_
+- **NVIDIA GPU**: GeForce RTX 4080
+- **Python**: 3.10.12
+- **PyTorch**: 2.2.2
+- **TensorFlow**: 2.11.0 (for XLA support)
 
-**_Knowldge Distillation:_ **To knowledge distil  gpt2 you can use the fine_tuning.py code and insert a input file as 'input.txt' . You can test the compression performance from any checkpoint by using the compress.py code. Modify the code as follows.
+## Installation
 
-_extensive_test('<file_to_be_compressed_path>.txt', '<current_directory_path>/Knowledgdistillation_weights/checkpoint-XXXX')_
+1. Clone the repository:
+
+    ```bash
+    git clone https://github.com/Swathi-Shree-Narashiman/AlphaZip.git
+    ```
+
+2. Install the required dependencies:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+## Usage
+
+1. **Compressing Text Files**:
+    - Use the `compress.py` script to compress any text file.
+    - Modify the `path` variable in the script to point to your file.
+
+2. **PDF Files**:
+    - Utilize the `read_PDF` function to extract text from a PDF.
+    - Save the extracted text to a file and then compress it using the `compress.py` script.
+
+3. **Adaptive Huffman Method**:
+    - To use the adaptive Huffman method, either copy and paste the function or import it as a user-defined library.
+
+## Hyperparameters
+
+- **`input_length`**: Number of ASCII characters from the input text to compress.
+- **`context_size`**: Number of characters used as context for the transformer block to predict the next token.
+
+## Domain-Specific Compression
+
+### Fine-Tuning
+
+To fine-tune the model:
+
+Create a directory inside your current directory using
+```bash
+    mkdir fine_tuning_weights
+```
+
+1. Run the `PEFT/fine_tuning.py` script with your input file, e.g., `input.txt`.
+
+    ```bash
+    python PEFT/fine_tuning.py <input.txt>
+    ```
+
+2. Test compression performance from any checkpoint using `compress.py`:
+
+    ```bash
+    python compress.py <file_to_be_compressed_path> <current_directory_path/fine_tuning_weights/checkpoint-XXXX>
+    ```
+   Replace XXXX with the checkpoint you would like to load.
+
+### Knowledge Distillation
+
+To perform knowledge distillation on GPT-2:
+
+Create a directory inside your current directory using
+```bash
+    mkdir knowledge_distillation_weights
+```
+
+1. Run the `PEFT/knowledge_distillation.py` script with your input file, e.g., `input.txt`.
+
+    ```bash
+    python PEFT/knowledge_distillation.py <input.txt>
+    ```
+
+2. Test compression performance from any checkpoint using `compress.py`:
+
+    ```bash
+    python compress.py <file_to_be_compressed_path> <current_directory_path/knowledge_distillation_weights/checkpoint-XXXX>
+    ```
+Replace XXXX with the checkpoint you would like to load.
+
+
+
+---
+
+Feel free to modify any paths or links to fit your specific repository details. This `README.md` file provides a clear and organized overview of your project, making it easier for users to get started and understand how to use the code.
 
